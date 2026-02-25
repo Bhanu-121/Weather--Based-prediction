@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wind Energy Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background-color: #f5d6a2;
+        }
+        header {
+            background-color: #6b4a3a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 26px;
+        }
+        .container {
+            display: flex;
+            justify-content: space-around;
+            padding: 50px;
+        }
+        .box {
+            width: 40%;
+        }
+        select, input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #6b4a3a;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Wind Turbine Energy Prediction Based on Weather Conditions
+</header>
+
+<div class="container">
+
+    <!-- LEFT SIDE -->
+    <div class="box">
+        <h3>Give your city name to know the weather conditions..</h3>
+
+        <form method="POST">
+            <select name="city" required>
+                <option value="London" {% if city == "London" %}selected{% endif %}>London</option>
+                <option value="Mumbai" {% if city == "Mumbai" %}selected{% endif %}>Mumbai</option>
+                <option value="Delhi" {% if city == "Delhi" %}selected{% endif %}>Delhi</option>
+                <option value="Chennai" {% if city == "Chennai" %}selected{% endif %}>Chennai</option>
+                <option value="Andhra Pradesh" {% if city == "Andhra Pradesh" %}selected{% endif %}>Andhra Pradesh</option>
+                <option value="Hyderabad" {% if city == "Hyderabad" %}selected{% endif %}>Hyderabad</option>
+                <option value="Tamil Nadu" {% if city == "Tamil Nadu" %}selected{% endif %}>Tamil Nadu</option>
+            </select>
+
+            <br>
+            <button name="check_weather">CHECK THE WEATHER CONDITIONS</button>
+        </form>
+
+        {% if weather and weather != "error" %}
+        <div class="result">
+            <h4>The weather conditions of the city are</h4>
+            <p>Temperature : {{ weather.temp }} °C</p>
+            <p>Humidity : {{ weather.humidity }} %</p>
+            <p>Pressure : {{ weather.pressure }} hPa</p>
+            <p>Wind Speed : {{ weather.wind }} m/s</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="box">
+        <h3>Predict the Wind Energy!!</h3>
+
+        <form method="POST">
+            <input type="number" name="power" placeholder="Theoretical Power in kWh" required>
+            <input type="number" step="0.1" name="wind_speed" placeholder="Wind Speed in m/s" required>
+            <br>
+            <button name="predict_energy">PREDICT</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h4>Predicted Wind Energy: {{ prediction }} kWh</h4>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>
